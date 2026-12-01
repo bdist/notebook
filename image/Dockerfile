@@ -28,8 +28,6 @@ USER ${NB_UID}
 # Install PostgreSQL
 RUN echo "libpq=${LIBPQ_PIN}" >> "${CONDA_DIR}/conda-meta/pinned" && \
     mamba install --yes \
-    -c conda-forge/label/postgresql_rc \
-    -c conda-forge \
     postgresql && \
     mamba clean --all -f -y && \
     fix-permissions "${CONDA_DIR}" && \
