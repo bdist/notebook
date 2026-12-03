@@ -67,15 +67,14 @@ RUN echo "redis-server=${REDIS_SERVER_PIN}" >> "${CONDA_DIR}/conda-meta/pinned" 
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
-# Install PyDuckDB and SQLalchemy driver
+# Install PyDuckDB
 RUN mamba install --yes \
-    'duckdb-engine' \
     'python-duckdb' && \
     mamba clean --all -f -y && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
-# Install DuckDB CLI and HTTPFS extension
+# Install DuckDB CLI
 RUN mamba install --yes \
     'duckdb-cli' && \
     mamba clean --all -f -y && \
