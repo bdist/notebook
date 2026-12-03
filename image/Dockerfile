@@ -42,9 +42,9 @@ RUN mamba install --yes \
     fix-permissions "/home/${NB_USER}"
 
 # Install PostgreSQL extras
-RUN pip install --no-cache-dir \
+RUN mamba install --yes \
     'pgcli' && \
-    rm -rf "${HOME}/.cache/pip" && \
+    mamba clean --all -f -y && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
