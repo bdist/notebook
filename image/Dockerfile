@@ -25,10 +25,10 @@ RUN apt-get update --yes && \
 
 USER ${NB_UID}
 
-# Install PostgreSQL
+# Install PostgreSQL client
 RUN echo "libpq=${LIBPQ_PIN}" >> "${CONDA_DIR}/conda-meta/pinned" && \
     mamba install --yes \
-    postgresql && \
+    postgresql-client && \
     mamba clean --all -f -y && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"

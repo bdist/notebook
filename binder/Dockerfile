@@ -20,6 +20,13 @@ COPY --chown=${NB_UID}:${NB_GID} binder/README.ipynb "${HOME}"/README.ipynb
 
 RUN jupyter labextension disable "@jupyterlab/apputils-extension:announcements"
 
+# Install PostgreSQL
+RUN mamba install --yes \
+    postgresql && \
+    mamba clean --all -f -y && \
+    fix-permissions "${CONDA_DIR}" && \
+    fix-permissions "/home/${NB_USER}"
+
 # switch to notebook user
 USER ${NB_UID}
 
