@@ -34,9 +34,10 @@ RUN echo "libpq=${LIBPQ_PIN}" >> "${CONDA_DIR}/conda-meta/pinned" && \
     fix-permissions "/home/${NB_USER}"
 
 # Install PostgreSQL Python drivers
-RUN pip install --no-cache-dir \
-    'psycopg[c]' && \
-    rm -rf "${HOME}/.cache/pip" && \
+RUN mamba install --yes \
+    'psycopg' \
+    'psycopg-c' && \
+    mamba clean --all -f -y && \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
