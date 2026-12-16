@@ -126,13 +126,6 @@ RUN mamba install --yes \
     fix-permissions "${CONDA_DIR}" && \
     fix-permissions "/home/${NB_USER}"
 
-# Install collaboration extras
-RUN mamba install --yes \
-    'jupyter-collaboration' && \
-    mamba clean --all -f -y && \
-    fix-permissions "${CONDA_DIR}" && \
-    fix-permissions "/home/${NB_USER}"
-
 # Install nodejs (for JupySQL build below)
 RUN echo "nodejs=${NODEJS_PIN}" >> "${CONDA_DIR}/conda-meta/pinned" && \
     mamba install --yes \
